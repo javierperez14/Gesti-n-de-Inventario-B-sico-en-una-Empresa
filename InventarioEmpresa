@@ -1,0 +1,110 @@
+inventario = []
+afirmacion = True
+mensaje_de_tareas = '''
+________________________________________________________________
+|                                                              |
+|             ==== MENÚ DE INVENTARIO EMPRESARIAL ====         |
+|                                                              |
+|______________________________________________________________|
+|                                                              |
+|                  1. registrar producto                       |
+|                  2. Mostrar inventario                       |
+|                  3. Calcular valor total                     |
+|                  4. Buscar producto                          |
+|                  5. Registrar venta                          |
+|                  6. Salir del sistema                        |
+|______________________________________________________________|
+'''
+
+while afirmacion:
+    print(mensaje_de_tareas)
+    
+    opt = int(input("Seleccione una opción: "))
+    
+    if opt == 1:
+        print("Registre un producto.")
+        nombre_producto = input("Ingrese el nombre del producto: ")
+    
+        try:
+                    cantidad = int(input("Ingrese la cantidad: "))
+                    precio = float(input("Ingrese el precio unitario: $"))
+                    producto = { 
+                         "nombre": nombre_producto,
+                         "cantidad": cantidad,
+                         "precio": precio 
+                    }
+                    inventario.append(producto)
+                    print(f"Producto '{nombre_producto}' registrado exitosamente.")
+        except ValueError:
+             print("Error: la cantidad debe ser un numero entero y el precio un nummero valido.")
+            
+    elif opt == 2:
+        print("Mostrar inventario.")
+        if len(inventario) == 0:
+              print("El inventario se encuentra vacio")
+        else:
+                 print("=== INVENTARIO ACTUAL ===")
+                 for producto in inventario:
+                  nombre_producto = producto["nombre"]
+                  cantidad = producto["cantidad"]
+                  precio = producto["precio"]
+                  print(f"-{nombre_producto} | Cantidad: {cantidad} | Precio: ${precio:,.0f}")
+                  
+    elif opt == 3:
+        print("Calcular valor total del inventario.")
+        if len(inventario) == 0:
+            print("El inventario esta vacio")
+        else:
+            total = 0
+            for producto in inventario:
+                 total += producto["cantidad"] * producto["precio"]
+            print(f"Valor total del inventario: ${total:,.0f}")
+        
+  
+    elif opt == 4:
+        print("Buscar producto.")
+        if len(inventario) == 0:
+            print("El inventario está vacío.")
+        else:
+            nombre_buscar = input("Ingrese el nombre del producto a buscar: ")
+            encontrado = False
+            
+            for producto in inventario:
+                if producto["nombre"] == nombre_buscar:
+                    print(f" Producto encontrado:")
+                    print(f"- Nombre: {producto['nombre']}")
+                    print(f"- Cantidad: {producto['cantidad']}")
+                    print(f"- Precio: ${producto['precio']:,.0f}")
+                    encontrado = True 
+                    
+                    if not encontrado:  
+                        print(" Producto no encontrado")
+
+    elif opt == 5:
+        print("Registrar venta")
+        if len(inventario) == 0:
+            print("El inventario está vacío.")
+        else:
+            nombre_venta = input("Ingrese el nombre del producto a vender: ")
+            cantidad_venta = int(input("Ingrese la cantidad a vender: "))
+            
+            encontrado = False
+            for producto in inventario:
+                if producto["nombre"] == nombre_venta:
+                    encontrado = True
+                    if producto["cantidad"] >= cantidad_venta:
+                        producto ["cantidad"] -= cantidad_venta
+                        print(f" Venta registrada exitosamente!")
+                        print(f"Producto: {nombre_venta}")
+                        print(f"Cantidad vendida: {cantidad_venta}")
+                        print(f"Stock restante: {producto['cantidad']}")
+                    else:
+                        print("No hay suficiente stock")
+                    
+                if not encontrado:
+                    print("Producto no encontrado")
+    elif opt == 6:
+        print("Saliendo del sistema...")
+        afirmacion = False    
+    else :
+        print("Opción no válida, vuelva a intentarlo.")
